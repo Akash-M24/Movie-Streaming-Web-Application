@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movie Rolls</title>
+
+  <meta name="description" content="Miniflix — a colorful, responsive Netflix-like UI demo" />
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+  <header class="topbar" style="position: fixed; width: 100%;">
+    <div class="brand">
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <div class="logo">
+        <div class="dot">M</div>Movies Rolls
+      </div>
+      <div class="top-links">
+        <a href="#" data-link="home">Home</a>
+        <a href="#" data-link="tv">TV Shows</a>
+        <a href="#" data-link="movies">Movies</a>
+        <a href="#" data-link="new">New & Popular</a>
+   
+
+      </div>
+      <nav class="top-nav">
+
+      </nav>
+
+    </div>
+
+    <div class="nav-actions">
+      <input id="search" class="search" placeholder="Search movies..." aria-label="Search movies" />
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="hero" class="hero fade-in" aria-hidden="true" role="region" aria-label="Featured movie">
+      <div class="hero-inner">
+        <div class="hero-poster"><img id="heroPoster" src="" alt="hero poster" loading="lazy"></div>
+        <div class="hero-meta">
+          <div class="hero-title" id="heroTitle">Loading...</div>
+          <div class="hero-sub" id="heroOverview"> </div>
+          <div class="hero-actions" style="margin-top:6px">
+            <button class="btn play" id="heroPlay">► Play Trailer</button>
+            <button class="btn info" id="heroMore">ℹ️ More info</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" id="container"></div>
+
+    <aside id="detailPanel" class="detail-panel" role="dialog" aria-modal="false" aria-hidden="true">
+      <div class="detail-header">
+        <img id="detailPoster" src="" alt="poster">
+        <div>
+          <div class="detail-title" id="detailTitle"></div>
+          <div class="detail-meta" id="detailMeta"></div>
+        </div>
+      </div>
+      <div class="detail-overview" id="detailOverview"></div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn play" id="detailPlay">► Play Trailer</button>
+        <button class="btn info" id="detailClose">Close</button>
+      </div>
+    </aside>
+
+    <div id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" tabindex="-1">
+      <div class="video-wrap">
+        <button class="close-x" id="closeVideo">✕ Close</button>
+        <iframe id="ytFrame" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen
+          title="Trailer"></iframe>
+      </div>
+    </div>
+  </main>
+  <script src="./script.js"></script>
+
+</body>
+
+</html>
